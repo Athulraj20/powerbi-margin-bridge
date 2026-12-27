@@ -1,0 +1,17 @@
+Revenue = SUMX(Sales, Sales[Q1] * Sales[P1])
+
+Base Revenue = SUMX(Sales, Sales[Q0] * Sales[P0])
+
+Profit = SUMX(Sales, Sales[Q1] * (Sales[P1] - Sales[C1]))
+
+Base Profit = SUMX(Sales, Sales[Q0] * (Sales[P0] - Sales[C0]))
+
+Margin = DIVIDE([Profit], [Revenue])
+
+Volume Effect = SUMX(Sales, (Sales[Q1] - Sales[Q0]) * (Sales[P0] - Sales[C0]))
+
+Price Effect = SUMX(Sales, Sales[Q1] * (Sales[P1] - Sales[P0]))
+
+Cost Effect = SUMX(Sales, Sales[Q1] * (Sales[C0] - Sales[C1]))
+
+Check = [Profit] - [Base Profit] - [Volume Effect] - [Price Effect] - [Cost Effect]

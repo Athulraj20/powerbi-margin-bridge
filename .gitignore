@@ -1,0 +1,8 @@
+*
+!/.gitignore
+!/README.md
+!/sales.csv
+!/measures.dax
+!/waterfall.dax
+!/verify.py
+!/bridge.svg

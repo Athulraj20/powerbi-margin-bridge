@@ -1,0 +1,5 @@
+Steps = DATATABLE("Position", INTEGER, "Label", STRING,
+    {{1,"Opening profit"},{2,"Volume"},{3,"Price"},{4,"Unit cost"}})
+
+Step Value = SWITCH(SELECTEDVALUE(Steps[Position]),
+    1,[Base Profit], 2,[Volume Effect], 3,[Price Effect], 4,[Cost Effect])

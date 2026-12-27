@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="sans-serif" fill="#eef4ff">
+<rect width="820" height="340" rx="20" fill="#102039"/>
+<text x="40" y="45" font-size="23">Operating profit | Period bridge</text>
+<path d="M40 275H780M170 150H225M320 112.5H375M470 125H525M620 162.5H675" stroke="#9eb1cc" stroke-dasharray="5 3"/>
+<g transform="translate(75 0)"><rect y="150" width="95" height="125" fill="#889cfb"/><text x="47" y="90" text-anchor="middle">500</text><text x="47" y="305" text-anchor="middle">Opening</text></g>
+<g transform="translate(225 0)"><rect y="112.5" width="95" height="37.5" fill="#38dfc4"/><text x="47" y="90" text-anchor="middle">+150</text><text x="47" y="305" text-anchor="middle">Volume</text></g>
+<g transform="translate(375 0)"><rect y="112.5" width="95" height="12.5" fill="#ff917f"/><text x="47" y="90" text-anchor="middle">-50</text><text x="47" y="305" text-anchor="middle">Price</text></g>
+<g transform="translate(525 0)"><rect y="125" width="95" height="37.5" fill="#ff917f"/><text x="47" y="90" text-anchor="middle">-150</text><text x="47" y="305" text-anchor="middle">Unit cost</text></g>
+<g transform="translate(675 0)"><rect y="162.5" width="95" height="112.5" fill="#889cfb"/><text x="47" y="90" text-anchor="middle">450</text><text x="47" y="305" text-anchor="middle">Closing</text></g>
+</svg>
