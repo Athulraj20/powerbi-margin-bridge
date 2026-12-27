@@ -1,0 +1,135 @@
+{
+  "name": "Margin",
+  "compatibilityLevel": 1567,
+  "model": {
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "culture": "en-US",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product",
+            "dataType": "string",
+            "sourceColumn": "Product",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Q0",
+            "dataType": "int64",
+            "sourceColumn": "Q0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "P0",
+            "dataType": "int64",
+            "sourceColumn": "P0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "C0",
+            "dataType": "int64",
+            "sourceColumn": "C0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Q1",
+            "dataType": "int64",
+            "sourceColumn": "Q1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "P1",
+            "dataType": "int64",
+            "sourceColumn": "P1",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "C1",
+            "dataType": "int64",
+            "sourceColumn": "C1",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Revenue",
+            "expression": "SUMX(Sales, Sales[Q1] * Sales[P1])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Base Revenue",
+            "expression": "SUMX(Sales, Sales[Q0] * Sales[P0])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Profit",
+            "expression": "SUMX(Sales, Sales[Q1] * (Sales[P1] - Sales[C1]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Base Profit",
+            "expression": "SUMX(Sales, Sales[Q0] * (Sales[P0] - Sales[C0]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Margin",
+            "expression": "DIVIDE([Profit], [Revenue])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Volume Effect",
+            "expression": "SUMX(Sales, (Sales[Q1] - Sales[Q0]) * (Sales[P0] - Sales[C0]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Price Effect",
+            "expression": "SUMX(Sales, Sales[Q1] * (Sales[P1] - Sales[P0]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cost Effect",
+            "expression": "SUMX(Sales, Sales[Q1] * (Sales[C0] - Sales[C1]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Check",
+            "expression": "[Profit] - [Base Profit] - [Volume Effect] - [Price Effect] - [Cost Effect]",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Records = List.Transform({0..23999}, (i) =>",
+                "    let r=Number.Mod(i,4), p=Number.Mod(Number.IntegerDivide(i,4),5),",
+                "        q=10+Number.Mod(i,17), price=80+10*p, cost=50+5*p",
+                "    in {{\"North\",\"South\",\"East\",\"West\"}{r},{\"Core\",\"Plus\",\"Pro\",\"Max\",\"Lite\"}{p},",
+                "        1+Number.Mod(Number.IntegerDivide(i,20),12),q,price,cost,q+3,price+r-2,cost+p}),",
+                "  Sales = Table.FromRows(Records, type table [Region=text, Product=text, Month=Int64.Type,Q0=Int64.Type,P0=Int64.Type,C0=Int64.Type,Q1=Int64.Type,P1=Int64.Type,C1=Int64.Type])",
+                "in Sales"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

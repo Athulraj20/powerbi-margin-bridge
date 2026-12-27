@@ -4,6 +4,19 @@ Revenue grew 22.5% while profit fell 10%. Use a price, volume and unit cost brid
 
 ![Operating bridge](bridge.svg)
 
+## Scale lab
+
+Open Margin.pbip in Power BI Desktop with project support enabled. Refresh the embedded Power Query table once. Select Region and Product to filter eight visuals. Check measures should equal zero. The 24,000 synthetic observations cover four regions, five products and twelve months. Run `python build.py` to regenerate the project. The smaller CSV below is a separate manual exercise.
+
+```mermaid
+flowchart LR
+  N0["Power Query generator"]
+  N1["24k observations"]
+  N2["DAX decomposition"]
+  N3["Regional decisions"]
+  N0 --> N1 --> N2 --> N3
+```
+
 ## Build in Power BI Desktop
 
 1. Import sales.csv as **Sales**. Use text for Product and whole numbers for all other columns. One row represents one product across two comparable periods. Reject duplicate products.
@@ -28,3 +41,7 @@ Investigate Core supplier costs and discounting before increasing volume. The br
 Built a filter-aware Power BI profitability model with DAX iterators and a zero-residual reconciliation test, explaining a simulated fall from 25% to 18.37% margin.
 
 All results use synthetic data. No production impact is claimed. Built for [Analyticliya](https://analyticliya.in/free-practice-tests).
+
+## Desktop validation
+
+The larger dataset is a separate scenario from the opening illustration. After refresh, margin was 37.69% overall and 38.00% for East. Both selections returned a zero reconciliation difference.
