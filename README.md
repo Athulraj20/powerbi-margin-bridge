@@ -4,6 +4,8 @@ Revenue grew 22.5% while profit fell 10%. Use a price, volume and unit cost brid
 
 ![Operating bridge](bridge.svg)
 
+**Try the edge case** — [Why two profitable regions can hide a falling margin](FIELD-NOTE.md) · Reproducible Python exercise
+
 ## Scale lab
 
 Open Margin.pbip in Power BI Desktop with project support enabled. Refresh the embedded Power Query table once. Select Region and Product to filter eight visuals. Check measures should equal zero. The 24,000 synthetic observations cover four regions, five products and twelve months. Run `python build.py` to regenerate the project. The smaller CSV below is a separate manual exercise.
