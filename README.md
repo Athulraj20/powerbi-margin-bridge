@@ -45,3 +45,5 @@ All results use synthetic data. No production impact is claimed. Built for [Anal
 ## Desktop validation
 
 The larger dataset is a separate scenario from the opening illustration. After refresh, margin was 37.69% overall and 38.00% for East. Both selections returned a zero reconciliation difference.
+
+[Hands-on tutorial — Why more units sold produced less profit](TUTORIAL.md)
